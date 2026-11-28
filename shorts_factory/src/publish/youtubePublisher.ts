@@ -164,22 +164,19 @@ export class YouTubePublisher {
     console.log(`[YouTubePublisher] Refreshing YouTube access token for channel "${this.channelId || 'default'}"...`);
     const accessToken = await this.getFreshAccessToken();
 
-    // Ensure title includes #Shorts for YouTube algorithm detection
-    let finalTitle = meta.title;
-    if (!finalTitle.toLowerCase().includes('#shorts')) {
-      finalTitle = `${finalTitle.slice(0, 90)} #Shorts`;
-    }
+    // Keep title natural and punchy (YouTube auto-detects Shorts from 9:16 + <=60s; avoid spammy #Shorts in title)
+    const finalTitle = meta.title.trim().slice(0, 100);
 
-    const channelTag = meta.channelName ? meta.channelName.replace(/\s+/g, '') : 'ShortsFactory';
-    const defaultTags = ['Shorts', channelTag, meta.category];
-    const finalTags = Array.from(new Set([...defaultTags, ...(meta.tags || [])]));
+    const channelTag = meta.channelName ? meta.channelName.replace(/[^a-zA-Z0-9]/g, '') : 'ShortsFactory';
+    const defaultTags = ['Shorts', 'Mystery', 'TrueStory', meta.category];
+    const finalTags = Array.from(new Set([...defaultTags, ...(meta.tags || [])])).slice(0, 15);
 
     const metadataPayload = {
       snippet: {
         title: finalTitle,
-        description: `${meta.description}\n\n#Shorts #${channelTag} #${meta.category}`,
+        description: `${meta.description}\n\n#Shorts #TrueStory #Mystery #${meta.category}`,
         tags: finalTags,
-        categoryId: '27', // Education / Entertainment
+        categoryId: '24', // Entertainment (much broader Shorts discovery than Education 27)
       },
       status: {
         privacyStatus: meta.privacyStatus || config.youtube.defaultPrivacy || 'unlisted',
