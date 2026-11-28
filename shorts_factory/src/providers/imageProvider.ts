@@ -95,12 +95,11 @@ export class ImageProvider {
       narrationHint = ` Visual concept for moment: "${params.narrationText.slice(0, 100)}".`;
     }
 
-    // If custom style override is provided, keep prompt focused and under 200 chars for diffusion stability
+    // If custom style override is provided, preserve both the subject and the style DNA concisely
     if (params.stylePromptOverride) {
-      if (sceneContent.length > 120) {
-        return sceneContent.slice(0, 200);
-      }
-      return `${sceneContent}, ${params.stylePromptOverride}`.slice(0, 200);
+      const cleanScene = sceneContent.slice(0, 180).trim();
+      const cleanStyle = params.stylePromptOverride.slice(0, 140).trim();
+      return `${cleanScene}. ${cleanStyle}`;
     }
 
     // Default: Hero Object & Metaphor FIRST so diffusion models anchor on the subject immediately
@@ -252,8 +251,8 @@ export class ImageProvider {
           console.log(`[ImageProvider] Trying Pollinations (model: ${model || 'default/sana'}, round ${round + 1})...`);
 
           const seed = Math.floor(Math.random() * 9999999);
-          // Keep prompt compact (< 180 chars) to avoid Cloudflare/Pollinations 414 URI Too Long or 500 error
-          const cleanPrompt = prompt.replace(/[^\w\s,.:;-]/gi, '').replace(/\s+/g, ' ').trim().slice(0, 180);
+          // Keep prompt compact (< 320 chars) so both scene subject and style DNA fit without HTTP 414
+          const cleanPrompt = prompt.replace(/[^\w\s,.:;-]/gi, '').replace(/\s+/g, ' ').trim().slice(0, 320);
           const encodedPrompt = encodeURIComponent(cleanPrompt);
           const modelParam = model ? `&model=${model}` : '';
           const keyParam = pollenKey ? `&key=${pollenKey}` : '';

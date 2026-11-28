@@ -58,7 +58,7 @@ export class VoiceProvider {
     return chunks;
   }
 
-  async generateVoice(text: string, outputFilename: string): Promise<VoiceGenerationResult> {
+  async generateVoice(text: string, outputFilename: string, voiceIdOverride?: string): Promise<VoiceGenerationResult> {
     const audioDir = config.storage.audio;
     if (!fs.existsSync(audioDir)) {
       fs.mkdirSync(audioDir, { recursive: true });
@@ -109,17 +109,18 @@ export class VoiceProvider {
       }
     }
 
-    // 2. High-Quality Neural TTS: Microsoft Edge TTS (en-US-ChristopherNeural)
+    // 2. High-Quality Neural TTS: Microsoft Edge TTS
+    const edgeVoice = voiceIdOverride || 'en-US-AndrewNeural';
     try {
-      console.log(`[VoiceProvider] Synthesizing cinematic narration via Microsoft Edge TTS Neural (en-US-ChristopherNeural)...`);
+      console.log(`[VoiceProvider] Synthesizing cinematic narration via Microsoft Edge TTS Neural (${edgeVoice})...`);
       const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
       const tts = new MsEdgeTTS();
-      await tts.setMetadata('en-US-ChristopherNeural', OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+      await tts.setMetadata(edgeVoice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
       
       const tempDir = path.join(audioDir, `edge_${Date.now()}_${Math.random().toString(36).substring(7)}`);
       fs.mkdirSync(tempDir, { recursive: true });
 
-      const edgeRes = await tts.toFile(tempDir, text, { rate: '+4%' });
+      const edgeRes = await tts.toFile(tempDir, text, { rate: '+6%' });
       const generatedAudioPath = edgeRes.audioFilePath || path.join(tempDir, 'audio.mp3');
 
       if (fs.existsSync(generatedAudioPath) && fs.statSync(generatedAudioPath).size > 1000) {

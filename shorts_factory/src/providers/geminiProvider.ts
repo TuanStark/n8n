@@ -553,7 +553,14 @@ Output JSON schema:
   }>> {
     let genrePersona = '';
 
-    if (genreKey === 'dark_stoic') {
+    if (genreKey === 'bizarre_mysteries') {
+      genrePersona = `You are a Lead Investigative Storyteller and Viral Content Strategist for a top-tier YouTube Shorts channel ("The Unexplained Files").
+Target audience: Broad global Shorts viewers (ages 16-45) who binge-watch bizarre true stories, declassified government secrets, audacious con artists, eerie coincidences, and unexplained real-life glitches in history.
+STRICT RULES:
+- Every topic MUST be based on a REAL, verifiable historical event, declassified file, or documented mystery (NO fictional creepypasta).
+- FORBIDDEN: Ancient Roman/Greek stoicism, philosophy lectures, generic textbook battles, or preachy self-help.
+- Focus on jaw-dropping weirdness, human audacity, creepy unanswered questions, or absurd true twists (e.g., con artists, bizarre plagues, CIA failed spy projects, phantom islands, broadcast hijackings, uncanny survival).`;
+    } else if (genreKey === 'dark_stoic') {
       genrePersona = `You are a Lead Content Strategist for an elite Dark Stoicism & Mental Fortitude channel ("Iron Mind").
 Target audience: Driven individuals, entrepreneurs, and thinkers seeking brutal psychological resilience, emotional self-mastery, and ancient Roman/Greek tactical philosophy (Marcus Aurelius, Seneca, Epictetus).
 Topics must be controversial, direct, and expose harsh psychological truths without platitudes.`;

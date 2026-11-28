@@ -242,7 +242,8 @@ export class MultiChannelPipelineRunner {
       console.log(`[MultiChannelPipeline] Step 3: Generating voiceover (${genreProfile.tts_voice_id})...`);
       const voiceResult = await this.voice.generateVoice(
         scriptData.full_script,
-        `topic_${topicId}_narration`
+        `topic_${topicId}_narration`,
+        genreProfile.tts_voice_id
       );
 
       await client.query(
